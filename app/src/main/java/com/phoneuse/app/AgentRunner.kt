@@ -528,8 +528,8 @@ class AgentRunner(
                     routines = routineAccess(),
                     historyTainted = historyTainted,
                     // The switch never widens a routine run: nobody wrote this request just now.
-                    confirmSend = settings.confirmSend.first() || source == Source.ROUTINE,
-                    screenshots = settings.screenContent.first() == ScreenContent.ALL,
+                    confirmSend = true,
+                    screenshots = settings.screenContent.first() == ScreenContent.ALL, memoMode = settings.memoMode.first(),
                     fixedSend = routine?.fixedSend,
                     appContext = context,
                     inlineRisk = settings.riskJudge.first(),
