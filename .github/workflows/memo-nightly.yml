@@ -1,0 +1,31 @@
+name: Memo Nightly
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: memo-nightly
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Build Memo APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk Memo.apk && ls -lh Memo.apk
+      - name: Publish nightly release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view nightly >/dev/null 2>&1 || gh release create nightly --title "Memo nightly" --notes "Memo nightly APK. Install Memo.apk, allow Accessibility + Overlay, paste your API key in-app." --prerelease
+          gh release upload nightly Memo.apk --clobber
