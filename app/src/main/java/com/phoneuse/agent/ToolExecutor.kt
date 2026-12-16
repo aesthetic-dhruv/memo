@@ -504,7 +504,7 @@ class ToolExecutor(
         screenOrNull: CompressedScreen?,
         live: CompressedScreen? = null,
         onPartial: suspend (ActionFact) -> Unit,
-    ): String? { if (memoMode != MemoMode.DRIVE) return memoMode.label + " mode: sirf plan dikha raha hu, click nahi kar raha. Step hota: " + tool; if (MemoSafety.isBankingApp(screenOrNull?.packageName)) return MemoSafety.bankingBlockedMessage();
+    ): String? { if (memoMode != MemoMode.DRIVE) return memoMode.label + " mode: sirf plan dikha raha hu, click nahi kar raha. Step hota: " + tool; 
         actedOn = null
         tappedIndex = null
         clickFallback = null
@@ -609,7 +609,7 @@ class ToolExecutor(
             }
             "open_app" -> {
                 val pkg = args.str("package") ?: findPackage(args.str("name") ?: throw ArgException("package or name required"))
-                launchedPackage = pkg
+                if (MemoSafety.isBankingApp(pkg)) throw StepFail(MemoSafety.bankingBlockedMessage()); launchedPackage = pkg
                 if (!device.launchApp(pkg, fresh = args.bool("fresh") == true)) throw StepFail("$tool failed")
             }
             "open_uri" -> if (!device.openUri(args.requireStr("uri"))) throw StepFail("$tool failed")
@@ -651,7 +651,7 @@ class ToolExecutor(
         )
     }
 
-    private suspend fun twoFingerStep(tool: String, args: JsonObject, seen: CompressedScreen, live: CompressedScreen?, session: Int): String? { if (memoMode != MemoMode.DRIVE) return memoMode.label + " mode: sirf plan dikha raha hu, click nahi kar raha. Step hota: " + tool; if (MemoSafety.isBankingApp(screenOrNull?.packageName)) return MemoSafety.bankingBlockedMessage();
+    private suspend fun twoFingerStep(tool: String, args: JsonObject, seen: CompressedScreen, live: CompressedScreen?, session: Int): String? { if (memoMode != MemoMode.DRIVE) return memoMode.label + " mode: sirf plan dikha raha hu, click nahi kar raha. Step hota: " + tool; 
         fun checkSession() {
             if (device.interruptions() != session) throw ScreenInterruptedException()
         }
