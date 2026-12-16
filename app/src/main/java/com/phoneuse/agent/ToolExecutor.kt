@@ -1,4 +1,4 @@
-package com.phoneuse.agent
+package com.phoneuse.agent; import com.phoneuse.memo.MemoMode; import com.phoneuse.memo.MemoSafety; import com.phoneuse.memo.MemoSpeed
 
 import com.phoneuse.i18n.tr
 import com.phoneuse.cards.CardSpec
@@ -110,7 +110,7 @@ class ToolExecutor(
      */
     confirmSend: Boolean = true,
     /** Settings "모델에 보내는 화면 내용: 글자만": false keeps screenshots out of the run (the screen tree still goes). */
-    private val screenshots: Boolean = true,
+    private val screenshots: Boolean = true, private val memoMode: MemoMode = MemoMode.DRIVE,
     /**
      * An earlier run of this conversation read third-party text (ChatRepository.thirdPartySeen): its
      * history may carry that text, so remember only guesses, user_authorized is ignored, the confirm setting
@@ -504,7 +504,7 @@ class ToolExecutor(
         screenOrNull: CompressedScreen?,
         live: CompressedScreen? = null,
         onPartial: suspend (ActionFact) -> Unit,
-    ): String? {
+    ): String? { if (memoMode != MemoMode.DRIVE) return memoMode.label + " mode: sirf plan dikha raha hu, click nahi kar raha. Step hota: " + tool; if (MemoSafety.isBankingApp(screenOrNull?.packageName)) return MemoSafety.bankingBlockedMessage();
         actedOn = null
         tappedIndex = null
         clickFallback = null
@@ -651,7 +651,7 @@ class ToolExecutor(
         )
     }
 
-    private suspend fun twoFingerStep(tool: String, args: JsonObject, seen: CompressedScreen, live: CompressedScreen?, session: Int): String? {
+    private suspend fun twoFingerStep(tool: String, args: JsonObject, seen: CompressedScreen, live: CompressedScreen?, session: Int): String? { if (memoMode != MemoMode.DRIVE) return memoMode.label + " mode: sirf plan dikha raha hu, click nahi kar raha. Step hota: " + tool; if (MemoSafety.isBankingApp(screenOrNull?.packageName)) return MemoSafety.bankingBlockedMessage();
         fun checkSession() {
             if (device.interruptions() != session) throw ScreenInterruptedException()
         }
@@ -1240,7 +1240,7 @@ class ToolExecutor(
     private suspend fun screenResult(head: String, screen: CompressedScreen): ToolResult {
         val prefix = if (head.isEmpty()) "# Screen\n" else "$head\n\n# Screen\n"
         return try {
-            val (visible, image) = checkedScreen(screen, if (screenshots) Capture.MARKED else Capture.PROBE)
+            val (visible, image) = checkedScreen(screen, if (screenshots && MemoSpeed.needsScreenshot(screen.elements.size, screen.packageName, screen.text)) Capture.MARKED else Capture.PROBE)
             ToolResult(prefix + visible.text, visible, image, null, fact = ActionFact.Read)
         } catch (e: WithheldScreen) {
             withheldResult(prefix, e.screen)
