@@ -12,11 +12,11 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.phoneuse"
+        applicationId = "com.raj.memo"
         minSdk = 30
         targetSdk = 36
         versionCode = 10
-        versionName = "0.0.10"
+        versionName = "1.0.0-memo"
     }
 
     // The release key stays outside the repository: in ~/.openphoneuse/keystore.properties on the maintainer's
