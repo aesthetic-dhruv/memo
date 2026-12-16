@@ -15,13 +15,13 @@ object ModelProviders {
 
     /** Fallbacks until the user picks from the provider's own list. */
     const val GROK_DEFAULT = "grok-4"
-    const val GEMINI_DEFAULT = "gemini-flash-latest"
+    const val GEMINI_DEFAULT = "gemini-3.5-flash-lite"; const val NVIDIA_DEFAULT = "nvidia/nemotron-3.5-lightning-30b-a3b"; const val NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 
     const val XAI_BASE_URL = "https://api.x.ai/v1/"
     const val GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 
     /** The Chat Completions backend of Grok and Gemini; null for the others. */
-    fun endpoint(mode: AuthMode): ChatCompletionsClient.Endpoint? = when (mode) {
+    fun detectFromKey(key: String): Triple<AuthMode, String, String>? { val k = key.trim(); return when { k.startsWith("nvapi-") -> Triple(AuthMode.COMPATIBLE, NVIDIA_BASE_URL, NVIDIA_DEFAULT); k.startsWith("AIza") -> Triple(AuthMode.GEMINI, GEMINI_BASE_URL, GEMINI_DEFAULT); k.startsWith("sk-or-") -> Triple(AuthMode.COMPATIBLE, "https://openrouter.ai/api/v1", "google/gemini-3.5-flash-lite"); k.startsWith("gsk_") -> Triple(AuthMode.COMPATIBLE, "https://api.groq.com/openai/v1", "llama-3.3-70b-versatile"); k.startsWith("sk-") -> Triple(AuthMode.API_KEY, "https://api.openai.com/v1", SettingsStore.DEFAULT_MODEL); else -> null } }; fun endpoint(mode: AuthMode): ChatCompletionsClient.Endpoint? = when (mode) {
         AuthMode.GROK -> ChatCompletionsClient.Endpoint(XAI_BASE_URL, tr("Check your xAI API key", "xAI API 키를 확인해 주세요"))
         AuthMode.GEMINI -> ChatCompletionsClient.Endpoint(GEMINI_BASE_URL, tr("Check your Gemini API key", "Gemini API 키를 확인해 주세요"))
         else -> null
