@@ -30,15 +30,15 @@ object Lang {
     fun isArabic(locale: Locale): Boolean = locale.language == "ar"
 
     /** The language's English name, for instructions to the model. */
-    val name: String get() = if (korean) "Korean" else if (arabic) "Arabic" else "English"
+    val name: String get() = if (korean) "Korean" else if (arabic) "Arabic" else "Hinglish (Hindi in Roman script mixed with English, friendly and short)"
 
     /** The language tag the model is told to answer in when the user's own words do not settle it. */
-    val tag: String get() = if (korean) "ko" else if (arabic) "ar" else "en"
+    val tag: String get() = if (korean) "ko" else if (arabic) "ar" else "hi-Latn"
 }
 
 /** [en], or [ko] when the app runs in Korean, or its Arabic text when it runs in Arabic (English if it has none). */
 fun tr(en: String, ko: String): String = when {
     Lang.korean -> ko
     Lang.arabic -> ArabicStrings.translate(en)
-    else -> en
+    else -> HinglishStrings.translate(en)
 }
