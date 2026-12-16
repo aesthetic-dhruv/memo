@@ -10,11 +10,11 @@
 
 <div align="center">
 
-# OpenPhoneUse
+# Memo 🩵
 
-**OpenPhoneUse is an open-source Android app that lets an AI agent operate your phone like a person: it reads the screen, then taps, types, scrolls and moves between apps, entirely on the phone with no PC, root, ADB or Shizuku.**
+**Memo is Raj's Hinglish voice + screen agent for Android: bolo, Memo live screen dekh ke click karega. Built as a fork of [OpenPhoneUse](https://github.com/joungminsung/OpenPhoneUse) (MIT) — not fully original; upstream credit and LICENSE kept. Cyan open-dot is the app icon only; UI is neutral charcoal/white with smooth animations. Live accessibility tree first, screenshot only as fallback. Guide / Dry-run / Drive modes, banking apps blocked, money/password/delete/send par pehle Raj se poochta hai.**
 
-<a href="https://github.com/joungminsung/OpenPhoneUse/releases/latest/download/OpenPhoneUse.apk"><img src="https://img.shields.io/badge/Download_APK-Android_11%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download the APK" height="44"></a>
+<a href="https://github.com/aesthetic-dhruv/memo/releases/download/nightly/Memo.apk"><img src="https://img.shields.io/badge/Download_APK-Android_11%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download the APK" height="44"></a>
 
 ![Platform](https://img.shields.io/badge/platform-Android%2011%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
@@ -47,7 +47,7 @@ Ask in plain language, for example *"Get my phone ready for bed: turn on dark mo
 
 **Benchmark: 94.5 / 100** on 31 graded tasks in 9 categories, with a median of 42 seconds per task (GPT-6.1 Terra with fast mode, on an Android emulator, 2026-11-03, one run on a build from before this release). [See how it is graded](#benchmark).
 
-**[Download the APK](https://github.com/joungminsung/OpenPhoneUse/releases/latest/download/OpenPhoneUse.apk)** or read the [install steps](#install).
+**[Download the APK](https://github.com/aesthetic-dhruv/memo/releases/download/nightly/Memo.apk)** or read the [install steps](#install).
 
 ## Demo
 
@@ -98,8 +98,8 @@ In apps that support two-finger gestures, the agent can pinch to zoom, adjust it
 
 <table>
 <tr>
-<td align="center" width="170"><a href="https://github.com/joungminsung/OpenPhoneUse/releases/latest/download/OpenPhoneUse.apk"><img src="docs/media/download-qr.png" alt="QR code that downloads the APK" width="140"></a></td>
-<td><a href="https://github.com/joungminsung/OpenPhoneUse/releases/latest/download/OpenPhoneUse.apk"><img src="https://img.shields.io/badge/Download_APK-Android_11%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download the APK" height="44"></a><br><br><b>On your phone:</b> tap the button.<br><b>On a computer:</b> scan the code with your phone's camera.<br><br><sub>Always the latest version, about 70 MB. <a href="https://github.com/joungminsung/OpenPhoneUse/releases">All versions and checksums</a>.</sub></td>
+<td align="center" width="170"><a href="https://github.com/aesthetic-dhruv/memo/releases/download/nightly/Memo.apk"><img src="docs/media/download-qr.png" alt="QR code that downloads the APK" width="140"></a></td>
+<td><a href="https://github.com/aesthetic-dhruv/memo/releases/download/nightly/Memo.apk"><img src="https://img.shields.io/badge/Download_APK-Android_11%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download the APK" height="44"></a><br><br><b>On your phone:</b> tap the button.<br><b>On a computer:</b> scan the code with your phone's camera.<br><br><sub>Always the latest version, about 70 MB. <a href="https://github.com/joungminsung/OpenPhoneUse/releases">All versions and checksums</a>.</sub></td>
 </tr>
 </table>
 
