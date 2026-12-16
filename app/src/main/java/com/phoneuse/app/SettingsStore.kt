@@ -1,4 +1,4 @@
-package com.phoneuse.app
+package com.phoneuse.appimport com.phoneuse.memo.MemoMode
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -47,7 +47,7 @@ enum class UnfoldedLayout { SIDE_BY_SIDE, CHAT_ONLY }
 enum class ScreenContent { ALL, TEXT_ONLY }
 
 /** Settings "음성으로 말하기": the speech recognizer's language; [tag] null = the system's. */
-enum class VoiceLanguage(val tag: String?) { KOREAN("ko-KR"), ENGLISH("en-US"), SYSTEM(null) }
+enum class VoiceLanguage(val tag: String?) { KOREAN("ko-KR"), ENGLISH("en-IN"), SYSTEM(null) }
 
 /**
  * Settings "방해하지 않는 시간": minutes of the day; the span may cross midnight (23:00–07:00).
@@ -434,7 +434,7 @@ class SettingsStore internal constructor(
         store.edit { it[READ_ALOUD] = v }
     }
 
-    suspend fun setScreenContent(v: ScreenContent) {
+    suspend fun setMemoMode(v: MemoMode) { store.edit { it[MEMO_MODE] = v.name } }; suspend fun setScreenContent(v: ScreenContent) {
         store.edit { it[SCREEN_CONTENT] = v.name }
     }
 
@@ -522,7 +522,7 @@ class SettingsStore internal constructor(
         private val VOICE_LANG = stringPreferencesKey("voice_language")
         private val DICTATION_WAIT_SECONDS = intPreferencesKey("dictation_wait_seconds")
         private val READ_ALOUD = booleanPreferencesKey("read_aloud")
-        private val SCREEN_CONTENT = stringPreferencesKey("screen_content")
+        private val SCREEN_CONTENT = stringPreferencesKey("screen_content"); private val MEMO_MODE = stringPreferencesKey("memo_mode")
 
         private inline fun <reified E : Enum<E>> enumOf(name: String?, default: E): E =
             name?.let { n -> enumValues<E>().firstOrNull { it.name == n } } ?: default
